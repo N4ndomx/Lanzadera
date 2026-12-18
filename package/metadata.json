@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "N4ndomx"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Centered app launcher panel with search, categories, folders and favorites",
+        "Description[es]": "Menú de aplicaciones en un panel centrado, con búsqueda, categorías, carpetas y favoritas",
+        "Icon": "view-app-grid-symbolic",
+        "Id": "io.github.n4ndomx.lanzadera",
+        "License": "GPL-2.0+",
+        "Name": "Lanzadera",
+        "Version": "1.0.0",
+        "BugReportUrl": "https://github.com/N4ndomx/Lanzadera/issues",
+        "Website": "https://github.com/N4ndomx/Lanzadera"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lanzadera\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "General"
+msgstr "General"
+
+msgid "Open Folder"
+msgstr "Abrir carpeta"
+
+msgid "Rename…"
+msgstr "Renombrar…"
+
+msgid "Ungroup Folder"
+msgstr "Deshacer carpeta"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Remove from Favorites"
+msgstr "Quitar de favoritas"
+
+msgid "Add to Favorites"
+msgstr "Añadir a favoritas"
+
+msgid "Remove from Folder"
+msgstr "Sacar de la carpeta"
+
+msgid "Grid"
+msgstr "Cuadrícula"
+
+msgid "By Category"
+msgstr "Por categorías"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Configure Lanzadera…"
+msgstr "Configurar Lanzadera…"
+
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgid "Search applications"
+msgstr "Buscar aplicaciones"
+
+msgid "View options"
+msgstr "Opciones de vista"
+
+msgid "All"
+msgstr "Todas"
+
+msgid "No results"
+msgstr "Sin resultados"
+
+msgid "Drop here to add to favorites"
+msgstr "Suelta aquí para añadir a favoritas"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Edit Applications…"
+msgstr "Editar aplicaciones…"
+
+msgid "Reset Order and Folders"
+msgstr "Restablecer orden y carpetas"
+
+msgid "Panel icon:"
+msgstr "Icono del panel:"
+
+msgid "View:"
+msgstr "Vista:"
+
+msgid "Columns:"
+msgstr "Columnas:"
+
+msgid "Visible rows:"
+msgstr "Filas visibles:"
+
+msgid "App spacing:"
+msgstr "Separación entre apps:"
+
+msgid "%1 % (default)"
+msgstr "%1 % (predeterminada)"
+
+msgid "%1 %"
+msgstr "%1 %"

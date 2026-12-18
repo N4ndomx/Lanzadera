@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="icon" type="String">
+      <default>view-app-grid-symbolic</default>
+    </entry>
+    <entry name="columns" type="Int">
+      <default>5</default>
+      <min>3</min>
+      <max>12</max>
+    </entry>
+    <entry name="rows" type="Int">
+      <default>4</default>
+      <min>2</min>
+      <max>8</max>
+    </entry>
+    <entry name="spacing" type="Int">
+      <label>Separación entre aplicaciones (0 a 100)</label>
+      <default>50</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="viewMode" type="String">
+      <label>Vista: grid, categories o list</label>
+      <default>grid</default>
+    </entry>
+    <entry name="layout" type="String">
+      <label>Orden de las aplicaciones y carpetas (JSON)</label>
+      <default></default>
+    </entry>
+    <entry name="favorites" type="StringList">
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

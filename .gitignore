@@ -1,0 +1,4 @@
+ejemplo.png
+*.plasmoid
+package/contents/locale/
+__pycache__/

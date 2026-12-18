@@ -1,0 +1,63 @@
+name: Paquete
+
+# En cada push o PR: comprueba que el paquete se genera.
+# Al subir una etiqueta vX.Y.Z: además crea un Release con el .plasmoid adjunto.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar metadata.json
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("package/metadata.json"))
+          for k in ("Id", "Name", "Version"):
+              assert d["KPlugin"].get(k), f"Falta KPlugin.{k}"
+          print("Id:", d["KPlugin"]["Id"], "Versión:", d["KPlugin"]["Version"])
+          PY
+
+      - name: Comprobar que la etiqueta coincide con la versión
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION=$(python3 -c 'import json;print(json.load(open("package/metadata.json"))["KPlugin"]["Version"])')
+          if [ "${GITHUB_REF_NAME#v}" != "$VERSION" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con Version $VERSION de metadata.json"
+            exit 1
+          fi
+
+      - name: Construir
+        run: ./build.sh
+
+      - name: Comprobar el contenido del paquete
+        run: |
+          unzip -l lanzadera-*.plasmoid
+          unzip -l lanzadera-*.plasmoid | grep -q ' metadata.json$'
+          unzip -l lanzadera-*.plasmoid | grep -q 'contents/ui/main.qml$'
+          unzip -l lanzadera-*.plasmoid | grep -q '\.mo$'
+
+      - name: Guardar como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: lanzadera-plasmoid
+          path: lanzadera-*.plasmoid
+
+      - name: Crear Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" lanzadera-*.plasmoid \
+            --title "Lanzadera $GITHUB_REF_NAME" \
+            --generate-notes
