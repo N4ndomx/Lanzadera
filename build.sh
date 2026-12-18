@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Genera lanzadera-<versión>.plasmoid: compila las traducciones y comprime package/.
-# Lo usan instalar.sh y el workflow de GitHub Actions.
+# Lo usan install.sh y el workflow de GitHub Actions.
 set -euo pipefail
 cd "$(dirname "$0")"
 

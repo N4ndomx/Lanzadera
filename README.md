@@ -7,7 +7,7 @@ rounded corners come from the active Plasma theme.
 ## Install
 
 ```sh
-./instalar.sh
+./install.sh
 ```
 
 Then right-click the panel → **Add or Manage Widgets** → search for **Lanzadera** and drag
@@ -43,7 +43,7 @@ To open it with the **Meta** key: right-click the icon → **Configure Lanzadera
 
 ## Publishing
 
-`build.sh` (also called by `instalar.sh`) generates `lanzadera-<version>.plasmoid` (for
+`build.sh` (also called by `install.sh`) generates `lanzadera-<version>.plasmoid` (for
 example `lanzadera-1.0.0.plasmoid`). On GitHub, pushing a `vX.Y.Z` tag that matches
 `Version` in `metadata.json` makes the `.github/workflows/release.yml` workflow build it and
 attach it to a Release.
