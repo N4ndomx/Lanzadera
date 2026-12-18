@@ -56,6 +56,16 @@ The `.plasmoid` is what gets uploaded to the KDE Store
 kpackagetool6 -t Plasma/Applet -i lanzadera-1.0.0.plasmoid
 ```
 
+## Branches
+
+The repository follows Git Flow:
+
+- `main`: released versions only. Each release is tagged `vX.Y.Z`.
+- `develop`: integration branch; new work is merged here.
+- `feature/<name>`: one branch per feature, created from `develop` and merged back into it.
+- `release/<X.Y.Z>`: optional, to prepare a version (bump `Version` in `metadata.json`) before merging into `main` and `develop`.
+- `hotfix/<X.Y.Z>`: urgent fixes created from `main`, merged into `main` and `develop`.
+
 ## Translations
 
 Translations live in `translate/`. To add a language, copy `es.po` to, for example, `fr.po`
