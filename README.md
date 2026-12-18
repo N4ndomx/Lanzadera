@@ -1,72 +1,83 @@
 # Lanzadera
 
-Menú de aplicaciones para KDE Plasma 6 en un panel centrado: búsqueda arriba, categorías en
-pastillas, iconos con desplazamiento vertical y una fila de favoritas. El cristal, el
-desenfoque y las esquinas redondeadas los pone el tema de Plasma activo.
+Application launcher for KDE Plasma 6 that opens as a centered panel: search at the top,
+category pills, a vertically scrolling icon grid and a favorites row. The glass, blur and
+rounded corners come from the active Plasma theme.
 
-## Instalar
+## Install
 
 ```sh
 ./instalar.sh
 ```
 
-Después: clic derecho en el panel → **Añadir o gestionar widgets** → busca **Lanzadera** y
-arrástralo al panel.
+Then right-click the panel → **Add or Manage Widgets** → search for **Lanzadera** and drag
+it onto the panel.
 
-Para abrirlo con la tecla **Meta**: clic derecho en el icono → **Configurar Lanzadera…** →
-**Atajos de teclado**.
+To open it with the **Meta** key: right-click the icon → **Configure Lanzadera…** →
+**Keyboard Shortcuts**.
 
-## Funciones
+## Features
 
-- **Tres vistas**, con el botón «···» (se recuerda la última):
-  - **Cuadrícula**: iconos con carpetas y orden propio.
-  - **Por categorías**: todas las categorías una debajo de otra con su encabezado; las pastillas saltan a cada sección.
-  - **Lista**: filas con icono, nombre y descripción, agrupadas por letra; las pastillas filtran.
+- **Three views**, switched with the "···" button (the last one is remembered):
+  - **Grid**: icons with folders and your own order.
+  - **By Category**: every category one after another, each with its header; the pills jump to each section.
+  - **List**: rows with icon, name and description, grouped by letter; the pills filter.
 
-- **Categorías**: barra bajo la búsqueda (Desarrollo, Gráficos, Juegos, Internet…), tomadas de los menús del sistema.
-- **Reordenar**: en la cuadrícula, con «Todas», arrastra un icono y suéltalo donde indica la línea de color. Cerca del borde superior o inferior se desplaza sola.
-- **Carpetas**: suelta una app encima de otra para crear una carpeta (toma el nombre de la categoría que comparten) o encima de una carpeta para añadirla. Clic en el nombre para renombrarla.
-- **Favoritas**: fila inferior. Añade desde el clic derecho o arrastrando una app hasta ella.
-- **Clic derecho**: abrir, favoritas, sacar de la carpeta y las acciones del sistema (nueva ventana, añadir al escritorio, editar, desinstalar…). En carpetas: renombrar o deshacer.
-- **Restablecer**: clic derecho en el botón del panel → «Restablecer orden y carpetas».
+- **Categories**: a bar below the search field (Development, Graphics, Games, Internet…), taken from the system menus.
+- **Reorder**: in the grid, with "All" selected, drag an icon and drop it where the colored line shows. It scrolls on its own near the top or bottom edge.
+- **Folders**: drop an app onto another to create a folder (named after the category they share), or onto a folder to add it. Click the name to rename it.
+- **Favorites**: bottom row. Add apps from the right-click menu or by dragging them onto it.
+- **Right-click**: open, favorites, remove from folder and the system actions (new window, add to desktop, edit, uninstall…). On folders: rename or ungroup.
+- **Reset**: right-click the panel button → "Reset Order and Folders".
+- **Translations**: English and Spanish.
 
-## Uso
+## Usage
 
-| Acción | Cómo |
+| Action | How |
 |---|---|
-| Buscar | Escribir directamente |
-| Moverse | Flechas, Tab |
-| Abrir app | Clic o Enter (abre el primer resultado al buscar) |
-| Desplazarse | Rueda, panel táctil o RePág/AvPág |
-| Cerrar | Esc, clic fuera del panel o cambiar de ventana |
+| Search | Just type |
+| Move around | Arrow keys, Tab |
+| Open an app | Click or Enter (opens the first result while searching) |
+| Scroll | Mouse wheel, touchpad or Page Up/Page Down |
+| Close | Esc, click outside the panel or switch windows |
 
-## Publicarlo
+## Publishing
 
-`build.sh` (al que también llama `instalar.sh`) genera `lanzadera-<versión>.plasmoid` (por ejemplo `lanzadera-1.0.0.plasmoid`). En GitHub, al
-subir una etiqueta `vX.Y.Z` que coincida con `Version` de `metadata.json`, el workflow
-`.github/workflows/release.yml` lo construye y lo adjunta a un Release.
+`build.sh` (also called by `instalar.sh`) generates `lanzadera-<version>.plasmoid` (for
+example `lanzadera-1.0.0.plasmoid`). On GitHub, pushing a `vX.Y.Z` tag that matches
+`Version` in `metadata.json` makes the `.github/workflows/release.yml` workflow build it and
+attach it to a Release.
 
-El `.plasmoid` es lo que se sube a la KDE Store
-(store.kde.org → Plasma 6 Extensions → Plasma Widgets). Otros usuarios lo instalan desde
-**Añadir widgets → Descargar widgets nuevos**, o con:
+The `.plasmoid` is what gets uploaded to the KDE Store
+(store.kde.org → Plasma 6 Extensions → Plasma Widgets). Other users install it from
+**Add Widgets → Get New Widgets**, or with:
 
 ```sh
 kpackagetool6 -t Plasma/Applet -i lanzadera-1.0.0.plasmoid
 ```
 
-## Estructura
+## Translations
+
+Translations live in `translate/`. To add a language, copy `es.po` to, for example, `fr.po`
+and translate the `msgstr` entries; `build.sh` compiles them into the package.
+
+## Structure
 
 ```
 package/
-├── metadata.json              # Id, nombre, versión
+├── metadata.json              # Id, name, version
 └── contents/
-    ├── config/                # Opciones (vista, columnas, filas, separación, icono)
+    ├── config/                # Settings (view, columns, rows, spacing, icon)
     └── ui/
-        ├── main.qml           # Carga la lista de aplicaciones
-        ├── PanelButton.qml    # Botón del panel
-        ├── LauncherWindow.qml # Panel centrado con las tres vistas
-        ├── AppTile.qml        # Icono de app o carpeta, arrastre y clic derecho
-        ├── ThinScrollBar.qml # Barra de desplazamiento fina
-        ├── ActionMenu.qml     # Menú contextual
-        └── ConfigGeneral.qml  # Página de configuración
+        ├── main.qml           # Loads the application list
+        ├── PanelButton.qml    # Panel button
+        ├── LauncherWindow.qml # Centered panel with the three views
+        ├── AppTile.qml        # App or folder icon, drag and right-click
+        ├── ThinScrollBar.qml  # Thin scroll bar
+        ├── ActionMenu.qml     # Context menu
+        └── ConfigGeneral.qml  # Settings page
 ```
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).
